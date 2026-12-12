@@ -1,18 +1,13 @@
+@extends('auth.layout')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Online Library SI</title>
-</head>
-<body>
+@section('title', 'Login')
 
-    <h1>Online Library SI</h1>
-    <h2>Login Pengguna</h2>
+@section('content')
+    <h2>Selamat datang</h2>
+    <p class="subtitle">Masuk ke akun perpustakaanmu.</p>
 
     @if ($errors->any())
-        <div style="color: red;">
+        <div class="alert">
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
@@ -22,36 +17,21 @@
     <form action="{{ route('login.process') }}" method="POST">
         @csrf
 
-        <div>
-            <label>Email</label>
-            <input
-                type="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required>
         </div>
 
-        <br>
-
-        <div>
-            <label>Password</label>
-            <input
-                type="password"
-                name="password"
-                required
-            >
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Masukkan password" required>
         </div>
 
-        <br>
-
-        <button type="submit">Login</button>
+        <button type="submit" class="btn">Login</button>
     </form>
 
-    <p>
+    <p class="auth-link">
         Belum memiliki akun?
         <a href="{{ route('register') }}">Daftar sekarang</a>
     </p>
-
-</body>
-</html>
+@endsection

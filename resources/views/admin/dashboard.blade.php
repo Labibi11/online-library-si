@@ -1,22 +1,15 @@
+@extends('layouts.dashboard')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard Admin</title>
-</head>
-<body>
+@section('title', 'Dashboard Admin')
 
-    <h1>Dashboard Admin</h1>
+@section('content')
+    <div class="welcome">
+        <h1>Halo, {{ auth()->user()->name }}!</h1>
+        <p>Kelola data buku dan transaksi perpustakaan.</p>
+    </div>
 
-    <h3>Selamat datang, {{ auth()->user()->name }}</h3>
-
-    <p>Anda login sebagai Administrator.</p>
-
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-</html>
+    <div class="card">
+        <h2>Dashboard Admin</h2>
+        <p>Fitur kelola buku, peminjaman, dan pengembalian akan tersedia di sini.</p>
+    </div>
+@endsection

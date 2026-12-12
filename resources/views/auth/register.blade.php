@@ -1,18 +1,13 @@
+@extends('auth.layout')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrasi - Online Library SI</title>
-</head>
-<body>
+@section('title', 'Registrasi')
 
-    <h1>Online Library SI</h1>
-    <h2>Registrasi Anggota</h2>
+@section('content')
+    <h2>Buat akun baru</h2>
+    <p class="subtitle">Daftar sebagai anggota perpustakaan.</p>
 
     @if ($errors->any())
-        <div style="color: red;">
+        <div class="alert">
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
@@ -22,59 +17,31 @@
     <form action="{{ route('register.process') }}" method="POST">
         @csrf
 
-        <div>
-            <label>Nama Lengkap</label>
-            <input
-                type="text"
-                name="name"
-                value="{{ old('name') }}"
-                required
-            >
+        <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Nama lengkap" required>
         </div>
 
-        <br>
-
-        <div>
-            <label>Email</label>
-            <input
-                type="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required>
         </div>
 
-        <br>
-
-        <div>
-            <label>Password</label>
-            <input
-                type="password"
-                name="password"
-                required
-            >
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" required>
         </div>
 
-        <br>
-
-        <div>
-            <label>Konfirmasi Password</label>
-            <input
-                type="password"
-                name="password_confirmation"
-                required
-            >
+        <div class="form-group">
+            <label for="password_confirmation">Konfirmasi Password</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password" required>
         </div>
 
-        <br>
-
-        <button type="submit">Daftar</button>
+        <button type="submit" class="btn">Daftar</button>
     </form>
 
-    <p>
+    <p class="auth-link">
         Sudah memiliki akun?
         <a href="{{ route('login') }}">Login</a>
     </p>
-
-</body>
-</html>
+@endsection
