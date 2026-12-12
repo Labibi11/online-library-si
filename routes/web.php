@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -29,6 +28,13 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+// Pintu masuk setelah login: arahkan sesuai role
+Route::get('/dashboard', function () {
+    return auth()->user()->role === 'admin'
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('anggota.dashboard');
+})->middleware('auth')->name('dashboard');
 
 // Halaman khusus Admin
 Route::middleware(['auth', 'role:admin'])
