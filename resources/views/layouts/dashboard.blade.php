@@ -14,6 +14,11 @@
         <div class="user-box">
             <span class="user-name">{{ auth()->user()->name }}</span>
             <span class="badge">{{ auth()->user()->role }}</span>
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('admin.categories.index') }}">
+                    Manajemen Kategori
+                </a>
+            @endif
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
