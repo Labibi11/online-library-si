@@ -1,11 +1,15 @@
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #d1d5db;
-    --danger-bg: #fef2f2;
-    --danger-text: #b91c1c;
+    --primary: #637545;
+    --primary-dark: #14291f;
+    --primary-mid: #9BA685;
+    --primary-soft: #e9ecdf;
+    --accent: #7f8c6a;
+    --gold: #c8b48a;
+    --text: #1c2b24;
+    --muted: #6f7a69;
+    --border: #e3ddcc;
+    --danger-bg: #f6e3e2;
+    --danger-text: #b94a48;
 }
 
 * {
@@ -17,13 +21,15 @@
 body {
     font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     color: var(--text);
-    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    background: linear-gradient(135deg, #ebe4d2, #f5f0e6);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
 }
+
+::selection { background: var(--gold); color: var(--primary-dark); }
 
 .auth-card {
     display: grid;
@@ -33,18 +39,49 @@ body {
     background: #fff;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(49, 46, 129, 0.15);
+    box-shadow: 0 20px 50px rgba(30, 59, 47, 0.15);
+    animation: fadeUp 0.6s ease backwards;
 }
 
 /* Panel kiri */
 .auth-side {
-    background: linear-gradient(160deg, #4f46e5, #312e81);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--primary-mid), var(--primary));
     color: #fff;
     padding: 48px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 16px;
+}
+
+.auth-side::before,
+.auth-side::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-side::before {
+    width: 240px;
+    height: 240px;
+    right: -80px;
+    top: -80px;
+    background: rgba(200, 180, 138, 0.18);
+}
+
+.auth-side::after {
+    width: 160px;
+    height: 160px;
+    left: -50px;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.auth-side > * {
+    position: relative;
 }
 
 .auth-side svg {
@@ -104,26 +141,57 @@ body {
 }
 
 .form-group input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    border-color: var(--primary-mid);
+    box-shadow: 0 0 0 3px rgba(47, 90, 71, 0.18);
 }
 
 .btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     padding: 12px;
     margin-top: 8px;
     font-size: 15px;
     font-weight: 600;
+    font-family: inherit;
     color: #fff;
     background: var(--primary);
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 
 .btn:hover {
-    background: var(--primary-dark);
+    background: var(--primary-mid);
+    box-shadow: 0 6px 16px rgba(30, 59, 47, 0.28);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Efek gelombang saat tombol diklik */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
 }
 
 .alert {
@@ -147,13 +215,20 @@ body {
 }
 
 .auth-link a {
-    color: var(--primary);
+    color: var(--primary-mid);
     font-weight: 600;
     text-decoration: none;
 }
 
 .auth-link a:hover {
     text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* HP dan layar kecil */

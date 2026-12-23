@@ -1,162 +1,64 @@
+@extends('layouts.app')
 
-@extends('layouts.dashboard')
-
-@section('title', 'Manajemen Buku')
+@section('title', 'Daftar Buku')
 
 @section('content')
-<div class="container-fluid">
+    @php
+        $books = [
+            ['judul' => 'Laravel untuk Pemula', 'penulis' => 'Budi Santoso',  'stok' => 5, 'kategori' => 'Teknologi'],
+            ['judul' => 'Dasar Basis Data',     'penulis' => 'Siti Aminah',   'stok' => 0, 'kategori' => 'Teknologi'],
+            ['judul' => 'Laskar Pelangi',       'penulis' => 'Andrea Hirata', 'stok' => 3, 'kategori' => 'Novel'],
+            ['judul' => 'Bumi Manusia',         'penulis' => 'Pramoedya A. T.', 'stok' => 2, 'kategori' => 'Novel'],
+        ];
+    @endphp
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="page-header">
         <div>
-            <h3 class="fw-bold">Manajemen Buku</h3>
-            <p class="text-muted">
-                Kelola data koleksi buku perpustakaan.
-            </p>
+            <h1 class="page-title">Daftar Buku</h1>
+            <p class="page-subtitle">Kelola koleksi buku perpustakaan.</p>
         </div>
-
-        <a href="{{ route('admin.books.create') }}"
-           class="btn btn-primary">
-            + Tambah Buku
-        </a>
-        
-        <a href="{{ route('admin.dashboard') }}"
-           class="btn btn-secondary">
-            Kembali ke Dashboard
-        </a>
+        <a href="{{ url('/admin/buku/tambah') }}" class="btn btn-primary">+ Tambah Buku</a>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
+    <div class="grid grid-stats">
+        <div class="card hover" style="--i: 0">
+            <p class="stat-label">Total Judul</p>
+            <p class="stat-value" data-count="{{ count($books) }}">0</p>
         </div>
-    @endif
-
-    @if(session('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
+        <div class="card hover" style="--i: 1">
+            <p class="stat-label">Total Stok</p>
+            <p class="stat-value" data-count="{{ array_sum(array_column($books, 'stok')) }}">0</p>
         </div>
-    @endif
+    </div>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-
-                    <thead class="table-light">
-                        <tr>
-                            <th>No</th>
-                            <th>Cover</th>
-                            <th>Judul Buku</th>
-                            <th>Penulis</th>
-                            <th>Kategori</th>
-                            <th>Penerbit</th>
-                            <th>Tahun</th>
-                            <th>ISBN</th>
-                            <th>Stok</th>
-                            <th>Aksi</th>
+    <div class="card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Stok</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($books as $i => $book)
+                        <tr style="--i: {{ $i }}">
+                            <td>{{ $i + 1 }}</td>
+                            <td><strong>{{ $book['judul'] }}</strong></td>
+                            <td>{{ $book['penulis'] }}</td>
+                            <td>{{ $book['kategori'] }}</td>
+                            <td>
+                                <span class="status {{ $book['stok'] > 0 ? 'status-success' : 'status-danger' }}">
+                                    {{ $book['stok'] > 0 ? $book['stok'].' tersedia' : 'Habis' }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="#" class="btn btn-outline btn-sm">Edit</a>
+                                <a href="#" class="btn btn-danger btn-sm">Hapus</a>
+                            </td>
                         </tr>
-                    </thead>
-
-                    <tbody>
-                        @forelse($books as $book)
-                            <tr>
-                                <td>
-                                    {{ $books->firstItem() + $loop->index }}
-                                </td>
-
-                                <td>
-                                    @if($book->cover)
-                                        <img
-                                            src="{{ asset('storage/' . $book->cover) }}"
-                                            alt="Cover {{ $book->title }}"
-                                            width="55"
-                                            height="75"
-                                            style="object-fit: cover;"
-                                        >
-                                    @else
-                                        <span class="text-muted">
-                                            Tidak ada cover
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <td>
-                                    {{ $book->title }}
-                                </td>
-
-                                <td>
-                                    {{ $book->author }}
-                                </td>
-
-                                <td>
-                                    {{ $book->category->name ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $book->publisher ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $book->publication_year ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $book->isbn ?? '-' }}
-                                </td>
-
-                                <td>
-                                    <span class="badge bg-primary">
-                                        {{ $book->stock_available }}
-                                        / {{ $book->stock_total }}
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <div class="d-flex gap-1">
-                                        <a
-                                            href="{{ route('admin.books.edit', $book->id) }}"
-                                            class="btn btn-sm btn-warning">
-                                            Edit
-                                        </a>
-
-                                        <form
-                                            action="{{ route('admin.books.destroy', $book->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
-
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="submit"
-                                                class="btn btn-sm btn-danger">
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-
-                        @empty
-                            <tr>
-                                <td colspan="10"
-                                    class="text-center py-4">
-                                    Belum ada data buku.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-
-                </table>
-            </div>
-
-            <div class="mt-3">
-                {{ $books->links() }}
-            </div>
-
+                    @endforeach
+                </tbody>
+            </table>
         </div>
     </div>
-
-</div>
 @endsection
