@@ -4,13 +4,13 @@ const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
 function closeMenu() {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('show');
+    sidebar?.classList.remove('open');
+    overlay?.classList.remove('show');
 }
 
 toggle?.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
-    overlay.classList.toggle('show');
+    sidebar?.classList.toggle('open');
+    overlay?.classList.toggle('show');
 });
 overlay?.addEventListener('click', closeMenu);
 
@@ -26,8 +26,9 @@ document.querySelectorAll('[data-count]').forEach((el) => {
         if (progress < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+});
 
-    // Efek gelombang saat tombol diklik
+// Efek gelombang saat tombol diklik
 document.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn');
     if (!btn) return;

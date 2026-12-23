@@ -13,14 +13,14 @@
 
     $menu = $role === 'admin'
         ? [
-            ['label' => 'Dashboard',       'icon' => '🏠', 'url' => route('admin.dashboard'), 'match' => 'admin.dashboard'],
-            ['label' => 'Daftar Buku',     'icon' => '📚', 'url' => url('/admin/buku'),       'match' => 'admin.books.*'],
-            ['label' => 'Peminjaman',      'icon' => '🔄', 'url' => url('/admin/peminjaman'), 'match' => 'admin.loans.*'],
+            ['label' => 'Dashboard',   'icon' => '🏠', 'url' => route('admin.dashboard'), 'match' => 'admin.dashboard'],
+            ['label' => 'Daftar Buku', 'icon' => '📚', 'url' => url('/admin/buku'),       'match' => 'admin.books.*'],
+            ['label' => 'Peminjaman',  'icon' => '🔄', 'url' => url('/admin/peminjaman'), 'match' => 'admin.loans.*'],
         ]
         : [
-            ['label' => 'Dashboard',       'icon' => '🏠', 'url' => route('anggota.dashboard'), 'match' => 'anggota.dashboard'],
-            ['label' => 'Katalog Buku',    'icon' => '📚', 'url' => url('/anggota/katalog'),    'match' => 'anggota.catalog.*'],
-            ['label' => 'Riwayat Pinjam',  'icon' => '🕘', 'url' => url('/anggota/riwayat'),    'match' => 'anggota.history.*'],
+            ['label' => 'Dashboard',      'icon' => '🏠', 'url' => route('anggota.dashboard'), 'match' => 'anggota.dashboard'],
+            ['label' => 'Katalog Buku',   'icon' => '📚', 'url' => url('/anggota/katalog'),    'match' => 'anggota.catalog.*'],
+            ['label' => 'Riwayat Pinjam', 'icon' => '🕘', 'url' => url('/anggota/riwayat'),    'match' => 'anggota.history.*'],
         ];
 @endphp
 
@@ -32,7 +32,7 @@
 
     <div class="navbar-right">
         <span class="user-name">{{ auth()->user()->name }}</span>
-        <span class="badge">{{ $role }}</span>
+        <span class="badge badge-{{ $role }}">{{ $role }}</span>
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf

@@ -1,11 +1,13 @@
 :root {
-    --primary: #1e3b2f;
+    --primary: #637545;
     --primary-dark: #14291f;
-    --primary-mid: #2f5a47;
-    --primary-soft: #e8f0ec;
+    --primary-mid: #9BA685;
+    --primary-soft: #e9ecdf;
+    --accent: #7f8c6a;
+    --gold: #c8b48a;
     --text: #1c2b24;
-    --muted: #6b7f75;
-    --border: #dfe8e3;
+    --muted: #6f7a69;
+    --border: #e3ddcc;
     --danger-bg: #f6e3e2;
     --danger-text: #b94a48;
 }
@@ -19,13 +21,15 @@
 body {
     font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     color: var(--text);
-    background: linear-gradient(135deg, #e8f0ec, #f5f8f6);
+    background: linear-gradient(135deg, #ebe4d2, #f5f0e6);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
 }
+
+::selection { background: var(--gold); color: var(--primary-dark); }
 
 .auth-card {
     display: grid;
@@ -41,6 +45,8 @@ body {
 
 /* Panel kiri */
 .auth-side {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(160deg, var(--primary-mid), var(--primary));
     color: #fff;
     padding: 48px 40px;
@@ -48,6 +54,34 @@ body {
     flex-direction: column;
     justify-content: center;
     gap: 16px;
+}
+
+.auth-side::before,
+.auth-side::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-side::before {
+    width: 240px;
+    height: 240px;
+    right: -80px;
+    top: -80px;
+    background: rgba(200, 180, 138, 0.18);
+}
+
+.auth-side::after {
+    width: 160px;
+    height: 160px;
+    left: -50px;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.auth-side > * {
+    position: relative;
 }
 
 .auth-side svg {
